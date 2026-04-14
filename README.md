@@ -1,109 +1,43 @@
-🛡️ SecureMed AI: Privacy-Preserving Disease Prediction
+# 🛡️ SecureMed AI: Privacy-Preserving Disease Prediction
 
-SecureMed AI is a cutting-edge machine learning application designed to demonstrate Privacy-Preserving Machine Learning (PPML) in healthcare. It allows patients to receive AI-driven diagnoses for diseases (Diabetes, Heart Disease, Breast Cancer) without ever revealing their raw medical data to the server.
+![Python](https://img.shields.io/badge/Python-3.9+-blue.svg)
+![Streamlit](https://img.shields.io/badge/Streamlit-UI-FF4B4B.svg)
+![Security](https://img.shields.io/badge/Security-Homomorphic_Encryption-brightgreen.svg)
 
-The system utilizes Homomorphic Encryption (Paillier Cryptosystem) to perform computations on encrypted data. The server processes the patient's data while it remains mathematically locked, ensuring total privacy.
+**SecureMed AI** is a privacy-preserving machine learning application that predicts disease risks without ever exposing raw patient data. By bridging the **Paillier Cryptosystem** with **Support Vector Machine (SVM)** models, this project demonstrates real-time Zero-Knowledge Machine Learning in healthcare.
 
-🚀 Key Features
+---
 
-🔒 Real Homomorphic Encryption: Implements the Paillier Cryptosystem from scratch in Python (Key Generation, Encryption, Decryption).
+## 🚀 The Problem & Our Solution
+In traditional healthcare AI, patient data must be sent to centralized cloud servers for analysis, creating massive vulnerabilities for data breaches and medical identity theft. 
 
-🏥 Multi-Disease Support:
+**SecureMed AI solves this using Homomorphic Encryption.** 1. The patient's device encrypts the medical vitals locally.
+2. The cloud server performs complex AI mathematical calculations (Scalar Multiplication & Homomorphic Addition) directly on the *locked* ciphertext.
+3. The server returns an encrypted diagnosis, ensuring it **never sees the patient's raw data.**
 
-Diabetes Prediction (Pima Indians Dataset)
+---
 
-Breast Cancer Detection (Wisconsin Diagnostic Dataset)
+## ✨ Key Features
+* 🔒 **Zero-Knowledge Inference:** The server acts as a "blind calculator," executing the AI model without decrypting the inputs.
+* 🏥 **Multi-Disease Architecture:** Dynamically routes data to specialized models for Diabetes, Heart Disease, Breast Cancer, Liver Disease, and Kidney Disease.
+* 🎓 **Educational Dashboard:** Features a "Glass Box" UI that visualizes the real-time cryptographic math (Ciphertext exponentiation and multiplication) to prove data security.
+* 📊 **Clinical Validation:** Displays model accuracy, F1-Scores, and feature contribution breakdowns.
+* 📄 **Secure Reporting:** Generates downloadable, text-based diagnostic reports for patient records.
 
-Heart Disease Analysis (UCI Heart Disease Dataset)
+---
 
-📊 Interactive Dashboard: A professional UI built with Streamlit featuring real-time encryption visualization.
+## 🏗️ System Architecture
+The codebase is decoupled into three distinct pillars to separate the UI, the Cryptography, and the AI logic:
 
-📑 Secure Reporting: Generates and downloads encrypted medical reports for patients.
+* `app.py`: The Streamlit frontend. Handles user inputs, local encryption, and decryption of the final result.
+* `crypto_engine.py`: A custom, educational implementation of the Paillier Cryptosystem (Key Generation, Encryption, and Decryption math).
+* `ml_backend.py`: The Cloud Server simulation. It holds the pre-trained Linear SVM weights and performs homomorphic exponentiation and multiplication to generate the risk score.
 
-⚡ Batch Processing: Supports CSV uploads for processing multiple patient records simultaneously.
+---
 
-🛡️ Mathematical Proof: Includes a standalone script to verify the homomorphic properties ($Enc(A) + Enc(B)$) without the UI.
+## ⚙️ How to Run Locally
 
-🛠️ Technology Stack
-
-Language: Python 3.8+
-
-Frontend/UI: Streamlit
-
-Machine Learning: Scikit-Learn (Support Vector Machines)
-
-Cryptography: Custom Python implementation of Paillier Encryption
-
-Visualization: Plotly & Pandas
-
-📂 Project Structure
-
-SecureMed_Project/
-│
-├── privacy_app.py        # The MAIN Application (Frontend + Backend + Crypto Engine)
-├── requirements.txt      # List of libraries required to run the app
-├── test_math_proof.py    # A script to prove the math works (for presentations/viva)
-└── README.md             # This documentation file
-
-
-⚙️ Installation & Setup
-
-Prerequisite: Ensure you have Python installed. You can check by typing python --version in your terminal.
-
-Install Dependencies:
-Open your terminal/command prompt in the project folder and run:
-
-pip install -r requirements.txt
-
-
-▶️ How to Run the App
-
-There are two ways to run the application depending on your system configuration.
-
-Method 1 (Standard):
-
-streamlit run privacy_app.py
-
-
-Method 2 (If Method 1 fails):
-Use this if you see an error saying "'streamlit' is not recognized"
-
-python -m streamlit run privacy_app.py
-
-
-Once the command runs, your default web browser will open automatically to http://localhost:8501.
-
-🧪 Verifying the Math (For Evaluators)
-
-To prove that the encryption is real and not just a visual effect, run the proof script in your terminal:
-
-python test_math_proof.py
-
-
-This script runs a test case:
-
-Encrypts two numbers (e.g., 15 and 25).
-
-Adds them together while encrypted.
-
-Decrypts the result to prove it equals 40.
-
-🧮 How It Works (The Math)
-
-The project relies on the Additive Homomorphic Property of the Paillier Cryptosystem:
-
-$$D(E(m_1) \cdot E(m_2) \mod n^2) = m_1 + m_2 \mod n$$
-
-This allows the Linear SVM (Dot Product) to be calculated blindly by the server:
-
-
-$$Risk Score = \sum (Weight_i \cdot Input_i) + Bias$$
-
-The server computes this as:
-
-
-$$E(Score) = \prod (E(Input_i)^{Weight_i}) \cdot E(Bias)$$
-
-⚠️ Disclaimer
-
-This project is for educational and academic demonstration purposes. While the cryptographic logic follows the standard Paillier scheme, the key sizes (primes) used are optimized for demonstration speed and user experience rather than military-grade security.
+**1. Clone the repository:**
+```bash
+git clone [https://github.com/Vittal17/SecureMed-AI.git](https://github.com/Vittal17/SecureMed-AI.git)
+cd SecureMed-AI
